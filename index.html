@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
+  <title>مخازن الشركة | متابعة أرصدة المخازن</title>
+  <meta name="description" content="تطبيق ويب تقدمي لمتابعة أرصدة المخازن الأربعة لشركة المقاولات لحظياً عبر Google Sheets على آيفون وأندرويد." />
+
+  <!-- PWA & Mobile Web App Meta -->
+  <meta name="theme-color" content="#0F1E33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مخازن الشركة" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <!-- Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Desktop / Mobile App Header -->
+    <header class="app-header" id="app-header">
+      <div class="header-inner">
+        <div class="brand-group" id="header-brand">
+          <img src="./icons/icon-192.png" alt="شعار مخازن الشركة" class="brand-logo" width="38" height="38" />
+          <div class="brand-text">
+            <h1 id="page-title" class="header-title">مخازن الشركة</h1>
+            <p id="page-subtitle" class="header-subtitle">جاري التحميل...</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs (hidden on narrow mobile, shown >= 860px) -->
+        <nav class="desktop-nav" aria-label="التنقل بين المخازن" id="desktop-nav"></nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="btn-sync" aria-label="تحديث البيانات من Google Sheets" title="تحديث من Google Sheets">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-export" aria-label="تصدير البيانات CSV" title="تصدير CSV">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-settings" aria-label="الإعدادات ورابط الشيت" title="الإعدادات">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Ribbon -->
+      <div class="status-ribbon" id="status-ribbon">
+        <div class="status-ribbon-inner">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">جاري المزامنة مع Google Sheets...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="main-content" id="main-content"></main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav" aria-label="شريط التنقل السفلي" id="bottom-nav"></nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Item Detail Bottom Sheet -->
+  <div class="sheet-backdrop" id="item-sheet-backdrop" hidden>
+    <div class="sheet-panel" id="item-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-item-name">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-warehouse-chip" id="sheet-warehouse-chip"></span>
+          <h2 id="sheet-item-name" class="sheet-title"></h2>
+        </div>
+        <button type="button" class="sheet-close" id="btn-close-item-sheet" aria-label="إغلاق">×</button>
+      </div>
+      <div class="sheet-body" id="sheet-item-body"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal Sheet -->
+  <div class="sheet-backdrop" id="settings-sheet-backdrop" hidden>
+    <div class="sheet-panel" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="settings-title" class="sheet-title">الإعدادات والربط مع Google Sheets</h2>
+        <button type="button" class="sheet-close" id="btn-close-settings-sheet" aria-label="إغلاق">×</button>
+      </div>
+      <div class="sheet-body" id="settings-body"></div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal (for iPhone / Android) -->
+  <div class="sheet-backdrop" id="install-sheet-backdrop" hidden>
+    <div class="sheet-panel" id="install-sheet" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="install-title" class="sheet-title">تثبيت التطبيق على هاتفك</h2>
+        <button type="button" class="sheet-close" id="btn-close-install-sheet" aria-label="إغلاق">×</button>
+      </div>
+      <div class="sheet-body" id="install-body"></div>
+    </div>
+  </div>
+
+  <script src="./data-snapshot.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

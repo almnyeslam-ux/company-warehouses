@@ -1,0 +1,59 @@
+{
+  "name": "مخازن الشركة - متابعة الأرصدة",
+  "short_name": "مخازن الشركة",
+  "description": "تطبيق ويب تقدمي لمتابعة أرصدة المخازن الأربعة لشركة المقاولات لحظياً من Google Sheets",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F1E33",
+  "theme_color": "#0F1E33",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "البوابات الرئيسية",
+      "short_name": "البوابات",
+      "url": "./index.html#gates",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "مبنى الهيئة",
+      "short_name": "الهيئة",
+      "url": "./index.html#authority",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "مبنى الرقابة",
+      "short_name": "الرقابة",
+      "url": "./index.html#control",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "مبنى الجمارك 3",
+      "short_name": "الجمارك 3",
+      "url": "./index.html#customs",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
